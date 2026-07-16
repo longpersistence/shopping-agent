@@ -1,0 +1,22 @@
+{
+  "total_tasks": 50,
+  "required_fields_present": 50,
+  "result_shape_valid": 50,
+  "valid_product_id_count": 50,
+  "hard_constraint_valid": 50,
+  "local_ranking_top1_match": 50,
+  "oracle_correct": 50,
+  "missing_trace_constraints_count": 0,
+  "tool_calling_fallback_count": 0,
+  "recorded_llm_error_count": 0,
+  "legacy_local_parse_cache_hit_rows": 0,
+  "usage_totals": {
+    "llm_response_count": 236,
+    "prompt_tokens": 695312,
+    "completion_tokens": 35365,
+    "total_tokens": 730677,
+    "prompt_cache_hit_tokens": 625664,
+    "prompt_cache_miss_tokens": 69648
+  },
+  "errors": []
+}

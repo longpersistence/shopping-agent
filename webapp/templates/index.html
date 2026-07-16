@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>购物 Agent 演示</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>购物 Agent 演示</h1>
+          <p>DeepSeek 工具调用 + 本地商品工具 + 最终约束校验</p>
+        </div>
+        <div class="status" id="healthStatus">正在检查服务...</div>
+      </header>
+
+      <section class="workspace">
+        <aside class="input-panel">
+          <div class="tabs" role="tablist">
+            <button class="tab active" id="singleTab" type="button">单轮运行</button>
+            <button class="tab" id="chatTab" type="button">多轮对话</button>
+          </div>
+
+          <section class="mode active" id="singleMode">
+            <label for="instructionInput">购物需求</label>
+            <textarea id="instructionInput" rows="7">Find a shirt about Barn from Konopelski-Inc with price under $17.</textarea>
+            <button class="primary" id="runButton" type="button">运行 Agent</button>
+            <div class="examples" aria-label="示例购物需求">
+              <button type="button" data-example="Find a shirt about Barn from Konopelski-Inc with price under $17.">硬约束示例</button>
+              <button type="button" data-example="I need a Nature themed mug that costs less than $24.">多候选示例</button>
+              <button type="button" data-example="Buy an affordable mug related to Person; prefer Rice-Inc if available.">软偏好示例</button>
+              <button type="button" data-example="I need a Nature themed mug priced at least $30 and less than $20.">冲突处理示例</button>
+            </div>
+          </section>
+
+          <section class="mode" id="chatMode">
+            <div class="session-row">
+              <span id="sessionId"></span>
+              <button class="secondary" id="resetButton" type="button">重置会话</button>
+            </div>
+            <div class="chat-log" id="chatLog" aria-live="polite"></div>
+            <label for="chatInput">对话消息</label>
+            <textarea id="chatInput" rows="4">I want something Nature themed.</textarea>
+            <button class="primary" id="sendButton" type="button">发送</button>
+          </section>
+        </aside>
+
+        <section class="result-panel">
+          <section class="result-summary">
+            <div>
+              <span class="eyebrow">购买商品</span>
+              <strong id="productId">-</strong>
+            </div>
+            <div>
+              <span class="eyebrow">状态</span>
+              <strong id="runStatus">就绪</strong>
+            </div>
+          </section>
+
+          <section class="summary-block">
+            <h2>结果说明</h2>
+            <p id="summaryText">运行一条购物需求后查看结果。</p>
+          </section>
+
+          <section>
+            <h2>处理过程时间线</h2>
+            <ol class="trace" id="traceList"></ol>
+          </section>
+
+          <section>
+            <details>
+              <summary>原始 JSON</summary>
+              <pre id="rawJson">{}</pre>
+            </details>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
